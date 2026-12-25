@@ -2,7 +2,7 @@ package com.example.whackamole;
 
 import android.os.Bundle;
 import android.view.View;
-
+import android.content.Intent;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -29,9 +29,9 @@ public class MainActivity extends AppCompatActivity {
 
     // Handle the Play Game button.
     public void onClickPlay(View view) {
-        // GameActivity navigation will be added later.
+        Intent intent = new Intent(this, GameActivity.class);
+        startActivity(intent);
     }
-
     // Handle the Leaderboard button.
     public void onClickLeaderboard(View view) {
         // LeaderboardActivity navigation will be added later.
