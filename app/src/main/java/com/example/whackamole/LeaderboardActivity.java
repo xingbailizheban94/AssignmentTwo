@@ -1,6 +1,9 @@
+
 package com.example.whackamole;
 
 import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,10 +18,43 @@ public class LeaderboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_leaderboard);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main), (v, insets) -> {
+                    Insets systemBars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(systemBars.left, systemBars.top,
+                            systemBars.right, systemBars.bottom);
+                    return insets;
+                });
+
+        // Initialize the five player avatar ImageViews.
+        ImageView[] avatarViews = {
+                findViewById(R.id.iv_leaderboard_avatar1),
+                findViewById(R.id.iv_leaderboard_avatar2),
+                findViewById(R.id.iv_leaderboard_avatar3),
+                findViewById(R.id.iv_leaderboard_avatar4),
+                findViewById(R.id.iv_leaderboard_avatar5)
+        };
+
+        // Initialize the five player name TextViews.
+        TextView[] nameViews = {
+                findViewById(R.id.tv_leaderboard_name1),
+                findViewById(R.id.tv_leaderboard_name2),
+                findViewById(R.id.tv_leaderboard_name3),
+                findViewById(R.id.tv_leaderboard_name4),
+                findViewById(R.id.tv_leaderboard_name5)
+        };
+
+        // Initialize the five player score TextViews.
+        TextView[] scoreViews = {
+                findViewById(R.id.tv_leaderboard_score1),
+                findViewById(R.id.tv_leaderboard_score2),
+                findViewById(R.id.tv_leaderboard_score3),
+                findViewById(R.id.tv_leaderboard_score4),
+                findViewById(R.id.tv_leaderboard_score5)
+        };
+
+        // Leaderboard data will be displayed in a later stage.
     }
 }
