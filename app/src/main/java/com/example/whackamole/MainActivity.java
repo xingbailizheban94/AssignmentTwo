@@ -34,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     }
     // Handle the Leaderboard button.
     public void onClickLeaderboard(View view) {
-        // LeaderboardActivity navigation will be added later.
+        Intent intent = new Intent(this, LeaderboardActivity.class);
+        startActivity(intent);
     }
 }
